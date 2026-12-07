@@ -1,0 +1,235 @@
+/* =========================================================
+   1. THEME VARIABLES (LIGHT & DARK MODE COLOR PALETTE)
+   ========================================================= */
+:root[data-theme="light"] {
+    --bg-main: #f4f7f9;
+    --bg-card: #ffffff;
+    --bg-sub: #f1f5f9;
+    --bg-tinted: #eaf1f4;
+    --text-primary: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --accent-teal: #0d9488;
+    --accent-teal-hover: #0f766e;
+    --accent-teal-soft: rgba(13, 148, 136, 0.12);
+    --accent-amber: #d97706;
+    --card-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+:root[data-theme="dark"] {
+    --bg-main: #0f172a;
+    --bg-card: #1e293b;
+    --bg-sub: #0f172a;
+    --bg-tinted: #162032;
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --accent-teal: #2dd4bf;
+    --accent-teal-hover: #14b8a6;
+    --accent-teal-soft: rgba(45, 212, 191, 0.15);
+    --accent-amber: #fbbf24;
+    --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================================
+   2. BASE & TYPOGRAPHY
+   ========================================================= */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.muted-text {
+    color: var(--text-muted);
+}
+
+.accent-text {
+    color: var(--accent-teal) !important;
+}
+
+.text-amber {
+    color: var(--accent-amber) !important;
+}
+
+.bg-teal-subtle {
+    background-color: var(--accent-teal-soft);
+}
+
+/* =========================================================
+   3. NAVBAR & THEME SWITCH
+   ========================================================= */
+.custom-navbar {
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.25s ease;
+}
+
+.navbar-brand,
+.nav-link {
+    color: var(--text-primary) !important;
+}
+
+.nav-link:hover {
+    color: var(--accent-teal) !important;
+}
+
+.brand-badge {
+    background-color: var(--accent-teal);
+    color: #ffffff;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-theme-switch {
+    background-color: var(--bg-sub);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 6px 12px;
+}
+
+.btn-theme-switch:hover {
+    border-color: var(--accent-teal);
+    color: var(--accent-teal);
+}
+
+/* Dark mode fix for Bootstrap navbar toggler icon */
+[data-theme="dark"] .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+[data-theme="dark"] .btn-close {
+    filter: invert(1);
+}
+
+/* =========================================================
+   4. HERO & CARDS
+   ========================================================= */
+.hero-section {
+    background-color: var(--bg-tinted);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.hero-pill {
+    background-color: var(--accent-teal-soft);
+    color: var(--accent-teal);
+    font-weight: 600;
+}
+
+.guide-box {
+    background-color: var(--bg-card);
+    border-left: 4px solid var(--accent-teal);
+}
+
+.app-card,
+.stat-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-card-highlight {
+    border-color: var(--accent-teal) !important;
+    transform: translateY(-3px);
+}
+
+.sub-panel {
+    background-color: var(--bg-sub);
+    border: 1px solid var(--border-color);
+}
+
+.section-tinted {
+    background-color: var(--bg-tinted);
+    border-top: 1px solid var(--border-color);
+}
+
+/* =========================================================
+   5. BUTTONS, INPUTS & LISTS
+   ========================================================= */
+.btn-teal {
+    background-color: var(--accent-teal);
+    color: #0f172a;
+    font-weight: 600;
+    border: none;
+}
+
+[data-theme="light"] .btn-teal {
+    color: #ffffff;
+}
+
+.btn-teal:hover {
+    background-color: var(--accent-teal-hover);
+    color: #ffffff;
+}
+
+.btn-outline-custom {
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    background-color: transparent;
+}
+
+.btn-outline-custom:hover {
+    border-color: var(--accent-teal);
+    color: var(--accent-teal);
+}
+
+.custom-input {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.custom-input:focus {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border-color: var(--accent-teal);
+    box-shadow: 0 0 0 0.2rem var(--accent-teal-soft);
+}
+
+.custom-input::placeholder {
+    color: var(--text-muted);
+}
+
+.custom-list .list-group-item {
+    background-color: transparent;
+    color: var(--text-primary);
+    border-color: var(--border-color);
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.expense-row {
+    background-color: var(--bg-sub);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px 16px;
+}
+
+.border-top-custom {
+    border-top: 1px solid var(--border-color) !important;
+}
+
+.border-bottom-custom {
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+/* =========================================================
+   6. MODAL & FOOTER
+   ========================================================= */
+.custom-modal {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.custom-footer {
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+}
